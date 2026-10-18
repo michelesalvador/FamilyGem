@@ -215,8 +215,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             mediaList.getRandomPreviewMedia()?.let { media ->
                 val imageView = menuHeader.findViewById<ImageView>(R.id.menuHeader_image)
                 FileUtil.showImage(media, imageView, Image.DARK) { _, type ->
-                    imageView.visibility = if (type == Type.NONE || type == Type.PLACEHOLDER || type == Type.DOCUMENT) ImageView.INVISIBLE
-                    else {
+                    imageView.visibility = if (type == Type.CROPPABLE || type == Type.VIDEO || type == Type.PDF || type == Type.WEB_IMAGE) {
                         imageView.setOnClickListener {
                             FindStack(Global.gc, media, true)
                             val intent = Intent(this, MediaActivity::class.java)
@@ -224,7 +223,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             startActivity(intent)
                         }
                         ImageView.VISIBLE
-                    }
+                    } else ImageView.INVISIBLE
                 }
             }
             mainTitle.text = Global.settings.currentTree.title
